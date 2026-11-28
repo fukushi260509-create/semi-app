@@ -1,379 +1,1280 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ヒダゼミ 適合度チェック - Forest Edition</title>
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --forest-green: #8dc14b;
-            --forest-beige: #fdf8e1;
-            --forest-wood: #a67c52;
-            --forest-wood-light: #c19a6b;
-            --forest-text: #5d4037;
-            --forest-accent: #ff8a65;
-            --leaf-color: #76c043;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIDA SEMINAR | ヒダゼミ相性診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base: #fbf7f4;
+    --card-bg: rgba(255, 255, 255, 0.88);
+    --ink: #3d322e;
+    --ink-sub: #7d6f68;
+    --ink-muted: #a69891;
+    --rose: #d97e8e;
+    --rose-deep: #c46476;
+    --rose-soft: #fceef0;
+    --sage: #7aa390;
+    --sage-soft: #edf6f1;
+    --lavender: #998bc2;
+    --lavender-soft: #f3f0fa;
+    --latte: #cfa06e;
+    --latte-soft: #fbf3e8;
+    --line: rgba(130, 110, 100, 0.14);
+    --shadow: 0 20px 50px rgba(98, 72, 62, 0.09);
+  }
 
-        body {
-            font-family: 'M PLUS Rounded 1c', sans-serif;
-            background-color: #d8efc4;
-            /* 芝生のようなドット背景 */
-            background-image: radial-gradient(#c5e5a5 15%, transparent 16%);
-            background-size: 30px 30px;
-            color: var(--forest-text);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        /* 木目調のカード外枠 */
-        .wood-frame {
-            max-width: 650px;
-            width: 100%;
-            background-color: var(--forest-wood);
-            padding: 12px;
-            border-radius: 40px;
-            box-shadow: 0 15px 0px #865f3d, 0 20px 40px rgba(0,0,0,0.1);
-            position: relative;
-        }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(244, 206, 214, 0.52) 0%, transparent 44%),
+      radial-gradient(circle at 88% 18%, rgba(203, 227, 216, 0.48) 0%, transparent 42%),
+      radial-gradient(circle at 80% 88%, rgba(220, 211, 240, 0.45) 0%, transparent 46%),
+      radial-gradient(circle at 18% 85%, rgba(245, 224, 198, 0.46) 0%, transparent 44%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px 36px;
+    line-height: 1.65;
+  }
 
-        /* メインコンテンツエリア */
-        .container {
-            background-color: var(--forest-beige);
-            border-radius: 30px;
-            padding: 40px 30px;
-            border: 4px solid #fff;
-            position: relative;
-            text-align: center;
-        }
+  .serif-en {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: 0.12em;
+  }
 
-        /* 葉っぱアイコン (CSSで描画) */
-        .leaf-icon {
-            display: inline-block;
-            width: 30px;
-            height: 30px;
-            background-color: var(--leaf-color);
-            border-radius: 50% 10% 50% 10%;
-            position: relative;
-            margin: 0 10px;
-            vertical-align: middle;
-            transform: rotate(-15deg);
-        }
-        .leaf-icon::after {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 2px;
-            background-color: rgba(0,0,0,0.1);
-            top: 50%;
-            left: 0;
-            transform: rotate(45deg);
-        }
+  .app-wrap {
+    width: 100%;
+    max-width: 470px;
+    position: relative;
+  }
 
-        h1 {
-            font-size: 1.8rem;
-            color: var(--forest-wood);
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+  /* 共通ガラスカード */
+  .glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    padding: 32px 24px 28px;
+    position: relative;
+    overflow: hidden;
+  }
 
-        .subtitle {
-            font-size: 0.9rem;
-            color: #8a735a;
-            margin-bottom: 30px;
-        }
+  .botanical-deco {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.24;
+  }
+  .botanical-tr { top: -10px; right: -10px; width: 120px; }
+  .botanical-bl { bottom: -14px; left: -14px; width: 110px; transform: rotate(180deg); }
 
-        .message-balloon {
-            background-color: #fff;
-            border-radius: 25px;
-            padding: 25px;
-            margin-bottom: 30px;
-            position: relative;
-            box-shadow: 0 5px 0 rgba(0,0,0,0.05);
-            font-size: 1.1rem;
-            line-height: 1.6;
-            text-align: left;
-        }
+  .screen { display: none; animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .screen.active { display: block; }
 
-        .question-text {
-            font-size: 1.25rem;
-            font-weight: bold;
-            min-height: 100px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            align-items: center;
-        }
+  /* ---------- START SCREEN ---------- */
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+    font-size: 0.75rem;
+    color: var(--ink-sub);
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rose);
+  }
 
-        .btn {
-            font-family: 'M PLUS Rounded 1c', sans-serif;
-            width: 250px;
-            padding: 18px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 40px;
-            cursor: pointer;
-            border: none;
-            transition: all 0.2s;
-            position: relative;
-            overflow: hidden;
-        }
+  .hero-emblem {
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 14px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fff5f7, #eff7f3);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 24px rgba(217, 126, 142, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-        .btn-yes {
-            background-color: var(--forest-green);
-            color: white;
-            box-shadow: 0 6px 0 #6e9a38;
-        }
-        .btn-yes:hover {
-            transform: translateY(2px);
-            box-shadow: 0 4px 0 #6e9a38;
-        }
-        .btn-yes:active {
-            transform: translateY(6px);
-            box-shadow: 0 0px 0 #6e9a38;
-        }
+  .start-title {
+    margin: 0;
+    font-size: 1.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: var(--ink);
+  }
+  .start-en {
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--rose-deep);
+    margin: 4px 0 18px;
+    font-style: italic;
+  }
 
-        .btn-no {
-            background-color: #cfd8dc;
-            color: #546e7a;
-            box-shadow: 0 6px 0 #b0bec5;
-        }
-        .btn-no:hover {
-            transform: translateY(2px);
-            box-shadow: 0 4px 0 #b0bec5;
-        }
+  .intro-box {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px 18px;
+    font-size: 0.9rem;
+    color: var(--ink-sub);
+    text-align: center;
+    margin-bottom: 18px;
+  }
 
-        .progress-bar-container {
-            margin-bottom: 25px;
-        }
+  .meta-chips {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .meta-chip {
+    font-size: 0.76rem;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink-sub);
+  }
 
-        .pixel-progress {
-            height: 14px;
-            background-color: #e0e0e0;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 2px solid #fff;
-        }
+  .btn-main {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 16px 24px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: linear-gradient(135deg, #df8394 0%, #c96c7e 100%);
+    box-shadow: 0 10px 22px rgba(201, 108, 126, 0.3);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 13px 26px rgba(201, 108, 126, 0.36); }
+  .btn-main:active { transform: translateY(0); }
 
-        .pixel-fill {
-            height: 100%;
-            background-color: var(--forest-green);
-            width: 0%;
-            transition: width 0.3s;
-        }
+  .start-note {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-top: 12px;
+  }
 
-        /* 結果画面のジャジャーン演出 */
-        .result-screen {
-            display: none;
-        }
+  /* ---------- QUIZ SCREEN ---------- */
+  .quiz-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .q-counter {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .q-counter span { color: var(--rose-deep); font-size: 1.32rem; }
 
-        .jajaan-text {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--forest-accent);
-            text-shadow: 3px 3px 0 #fff;
-            margin-bottom: 10px;
-            display: block;
-            animation: bounce 0.6s infinite alternate;
-        }
+  .cat-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .cat-field  { background: var(--sage-soft); color: #4c7c66; }
+  .cat-growth { background: var(--rose-soft); color: #b8586a; }
+  .cat-comm   { background: var(--lavender-soft); color: #6e5ea3; }
+  .cat-mind   { background: var(--latte-soft); color: #a37239; }
 
-        @keyframes bounce {
-            from { transform: scale(1); }
-            to { transform: scale(1.1); }
-        }
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(140, 120, 110, 0.12);
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e79cab, #c97386, #998bc2);
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-        .score-box {
-            background: #fff;
-            border: 5px solid var(--forest-green);
-            display: inline-block;
-            padding: 20px 40px;
-            border-radius: 50px;
-            margin: 20px 0;
-            position: relative;
-        }
+  .q-card-inner {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px 20px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(98, 72, 62, 0.04);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .q-card-inner.switching {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  .q-hint-tag {
+    font-size: 0.73rem;
+    color: var(--rose-deep);
+    background: var(--rose-soft);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .q-text {
+    font-size: 1.07rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.68;
+    margin: 0;
+    text-wrap: balance;
+  }
 
-        .score-val {
-            font-size: 4rem;
-            color: var(--forest-green);
-            font-weight: 700;
-        }
+  .choice-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .choice-btn {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 14px 18px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.14s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .choice-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(98, 72, 62, 0.08);
+  }
+  .choice-btn:active { transform: scale(0.985); }
+  .choice-btn.opt-high { border-color: rgba(217, 126, 142, 0.45); background: linear-gradient(135deg, #fff, #fff6f8); }
+  .choice-btn.opt-high:hover { border-color: var(--rose); background: #fff0f3; }
+  .choice-btn.opt-mid  { border-color: rgba(122, 163, 144, 0.45); background: linear-gradient(135deg, #fff, #f4faf7); }
+  .choice-btn.opt-mid:hover  { border-color: var(--sage); background: #eaf5ef; }
+  .choice-btn.opt-low  { border-color: rgba(140, 126, 118, 0.28); background: #fcfbfa; color: var(--ink-sub); }
+  .choice-btn.opt-low:hover  { border-color: #a69891; background: #f4f0ed; }
 
-        /* 紙吹雪用 */
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            background-color: #f00;
-            z-index: 1000;
-            pointer-events: none;
-        }
+  .choice-left { display: flex; align-items: center; gap: 10px; }
+  .choice-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .opt-high .choice-dot { background: var(--rose); }
+  .opt-mid  .choice-dot { background: var(--sage); }
+  .opt-low  .choice-dot { background: #c5bbb5; }
+  .choice-sub { font-size: 0.74rem; font-weight: 500; color: var(--ink-muted); }
 
-        .character-img {
-            font-size: 4rem;
-            margin-bottom: 10px;
-        }
-    </style>
+  .quiz-footer {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn-back {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+  .btn-back:hover:not(:disabled) { color: var(--ink); background: rgba(0,0,0,0.04); }
+  .btn-back:disabled { opacity: 0.35; cursor: default; }
+
+  /* ---------- LOADING SCREEN ---------- */
+  .loading-box {
+    text-align: center;
+    padding: 46px 12px;
+  }
+  .spinner-ring {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 4px solid rgba(217, 126, 142, 0.2);
+    border-top-color: var(--rose);
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- RESULT SCREEN ---------- */
+  .result-hero-card {
+    background: linear-gradient(160deg, #fff9fa 0%, #f6fbf8 55%, #f7f4fc 100%);
+    border: 1.5px solid rgba(217, 126, 142, 0.28);
+    border-radius: 24px;
+    padding: 22px 18px 20px;
+    text-align: center;
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .type-code-pill {
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 8px;
+  }
+  .result-type-name {
+    margin: 2px 0 4px;
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .result-rank-sub {
+    font-size: 0.82rem;
+    color: var(--rose-deep);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .score-ring-wrap {
+    position: relative;
+    width: 148px;
+    height: 148px;
+    margin: 4px auto 12px;
+  }
+  .score-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-label-sm { font-size: 0.72rem; color: var(--ink-sub); }
+  .score-num {
+    font-size: 2.45rem;
+    font-weight: 700;
+    color: var(--rose-deep);
+    line-height: 1.05;
+  }
+  .score-num small { font-size: 1rem; margin-left: 2px; }
+  .over-tag {
+    font-size: 0.68rem;
+    background: #fff3d6;
+    color: #9e6b10;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  .hash-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .hash-tag {
+    font-size: 0.76rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--line);
+    color: var(--ink-sub);
+    font-weight: 500;
+  }
+
+  .section-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px 16px;
+    margin-bottom: 14px;
+  }
+  .sec-head {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 10px 0;
+  }
+  .sec-head .en {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .radar-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 2px 0 6px;
+  }
+  .axis-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    margin-top: 8px;
+  }
+  .axis-mini {
+    font-size: 0.76rem;
+  }
+  .axis-mini-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+    color: var(--ink-sub);
+  }
+  .axis-mini-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: #f0ebe7;
+    overflow: hidden;
+  }
+  .axis-mini-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.8s ease;
+  }
+
+  .match-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .match-list li {
+    font-size: 0.84rem;
+    color: var(--ink);
+    background: #faf7f4;
+    border-radius: 12px;
+    padding: 9px 12px;
+    border-left: 3px solid var(--rose);
+    line-height: 1.5;
+  }
+
+  .teacher-msg {
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+    margin-bottom: 10px;
+  }
+  .btn-sub {
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 12px 12px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.12s;
+  }
+  .btn-sub:hover { background: var(--rose-soft); border-color: var(--rose); transform: translateY(-1px); }
+  .btn-sub.primary-soft {
+    background: var(--sage-soft);
+    border-color: rgba(122, 163, 144, 0.5);
+    color: #386450;
+  }
+  .btn-sub.primary-soft:hover { background: #e1f1e9; border-color: var(--sage); }
+
+  .btn-retry {
+    width: 100%;
+    background: none;
+    border: 1.5px dashed rgba(130, 110, 100, 0.35);
+    border-radius: 999px;
+    padding: 11px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-sub);
+    cursor: pointer;
+    margin-bottom: 14px;
+  }
+  .btn-retry:hover { background: rgba(255,255,255,0.6); color: var(--ink); }
+
+  /* アコーディオン */
+  details.about-semi {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 12px 16px;
+    font-size: 0.84rem;
+    color: var(--ink-sub);
+  }
+  details.about-semi summary {
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.about-semi summary::after {
+    content: "+";
+    font-size: 1.1rem;
+    color: var(--rose-deep);
+  }
+  details.about-semi[open] summary::after { content: "−"; }
+  .semi-points {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    line-height: 1.55;
+  }
+  .semi-point-item strong { color: var(--ink); display: block; font-size: 0.84rem; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .petal {
+    position: fixed;
+    top: -16px;
+    pointer-events: none;
+    z-index: 1500;
+    border-radius: 60% 40% 60% 40%;
+  }
+
+  footer {
+    margin-top: 14px;
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 420px) {
+    body { padding: 14px 10px 28px; }
+    .glass-card { padding: 26px 16px 22px; border-radius: 24px; }
+    .start-title { font-size: 1.45rem; }
+    .result-type-name { font-size: 1.16rem; }
+    .q-text { font-size: 0.98rem; }
+    .choice-btn { padding: 12px 14px; font-size: 0.9rem; }
+    .btn-sub { font-size: 0.78rem; padding: 11px 8px; }
+  }
+</style>
 </head>
 <body>
 
-<div class="wood-frame">
-    <div class="container">
-        <!-- スタート -->
-        <div id="start-screen">
-            <div class="character-img">🏕️</div>
-            <h1><span class="leaf-icon"></span>ヒダゼミの森<span class="leaf-icon"></span></h1>
-            <div class="subtitle">〜 ゼミえらび　適合度しんだん 〜</div>
-            <div class="message-balloon">
-                ヒダゼミへ　ようこそ！<br>
-                ここでは　キミと　ヒダゼミの　相性を<br>
-                16個のしつもんで　チェックするよ。<br><br>
-                のんびり　答えてみてね！
-            </div>
-            <button class="btn btn-yes" onclick="startQuiz()">はじめる！</button>
+<div class="app-wrap">
+  <div class="glass-card">
+    <!-- さりげないボタニカル装飾SVG -->
+    <svg class="botanical-deco botanical-tr" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M110 10C78 24 58 48 44 96" stroke="#7aa390" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M84 26C66 20 52 28 48 42C66 44 78 38 84 26Z" stroke="#d97e8e" stroke-width="1.4"/>
+      <path d="M68 48C86 44 98 52 100 66C84 68 72 60 68 48Z" stroke="#7aa390" stroke-width="1.4"/>
+      <path d="M56 68C40 62 28 70 26 84C42 86 52 80 56 68Z" stroke="#998bc2" stroke-width="1.4"/>
+    </svg>
+    <svg class="botanical-deco botanical-bl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M110 10C78 24 58 48 44 96" stroke="#cfa06e" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M84 26C66 20 52 28 48 42C66 44 78 38 84 26Z" stroke="#d97e8e" stroke-width="1.4"/>
+      <path d="M68 48C86 44 98 52 100 66C84 68 72 60 68 48Z" stroke="#7aa390" stroke-width="1.4"/>
+    </svg>
+
+    <!-- ========== 1. スタート画面 ========== -->
+    <section id="screen-start" class="screen active">
+      <div style="text-align:center;">
+        <div class="brand-pill"><span class="brand-dot"></span>2年次ゼミ選択サポート</div>
+      </div>
+
+      <div class="hero-emblem" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="19" stroke="#d97e8e" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M24 35V16" stroke="#7aa390" stroke-width="2" stroke-linecap="round"/>
+          <path d="M24 25C17 24 14 19 15 14C21 14 24 18 24 25Z" fill="#f7dde2" stroke="#d97e8e" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M24 22C31 21 34 16 33 11C27 11 24 15 24 22Z" fill="#dff0e7" stroke="#7aa390" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="24" cy="11" r="2.2" fill="#cfa06e"/>
+        </svg>
+      </div>
+
+      <h1 class="start-title">ヒダゼミ 相性診断</h1>
+      <div class="start-en serif-en">Hida Seminar Matching Check</div>
+
+      <div class="intro-box">
+        これからの2年間を過ごすゼミ選び。<br>
+        12個のシンプルな質問に答えるだけで、<br>
+        あなたの学びスタイルとヒダゼミの相性がわかります。
+      </div>
+
+      <div class="meta-chips">
+        <span class="meta-chip">所要時間 約1分半</span>
+        <span class="meta-chip">全12問・3択タップ</span>
+        <span class="meta-chip">4軸チャート＆タイプ診断</span>
+      </div>
+
+      <button class="btn-main" onclick="startDiagnosis()">診断をはじめる</button>
+      <div class="start-note">※ 結果は保存・送信されません。気楽に直感で答えてみてね</div>
+    </section>
+
+    <!-- ========== 2. 診断画面 ========== -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-top">
+        <div class="q-counter serif-en">Q.<span id="q-num">01</span> / 12</div>
+        <div class="cat-badge" id="q-cat">視野・フィールド</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="q-card-inner" id="q-card">
+        <div class="q-hint-tag" id="q-hint" style="display:none;"></div>
+        <p class="q-text" id="q-text"></p>
+      </div>
+
+      <div class="choice-stack">
+        <button class="choice-btn opt-high" onclick="selectAnswer(2)">
+          <span class="choice-left"><span class="choice-dot"></span>まさにそう！</span>
+          <span class="choice-sub">とても当てはまる</span>
+        </button>
+        <button class="choice-btn opt-mid" onclick="selectAnswer(1)">
+          <span class="choice-left"><span class="choice-dot"></span>わりとそうかも</span>
+          <span class="choice-sub">少し気になる</span>
+        </button>
+        <button class="choice-btn opt-low" onclick="selectAnswer(0)">
+          <span class="choice-left"><span class="choice-dot"></span>あんまり違うかも</span>
+          <span class="choice-sub">別のスタイル派</span>
+        </button>
+      </div>
+
+      <div class="quiz-footer">
+        <button class="btn-back" id="btn-back" onclick="goBack()">← 1つ前に戻る</button>
+        <span style="font-size:0.75rem;color:var(--ink-muted);" id="q-remain">あと12問</span>
+      </div>
+    </section>
+
+    <!-- ========== 3. 分析中ローディング ========== -->
+    <section id="screen-loading" class="screen">
+      <div class="loading-box">
+        <div class="spinner-ring"></div>
+        <div style="font-weight:700;font-size:1.05rem;margin-bottom:6px;">あなたのゼミ相性を分析中…</div>
+        <div style="font-size:0.82rem;color:var(--ink-muted);">4つの軸からぴったりなタイプを作成しています</div>
+      </div>
+    </section>
+
+    <!-- ========== 4. 結果画面 ========== -->
+    <section id="screen-result" class="screen">
+      <div class="result-hero-card">
+        <div class="type-code-pill serif-en" id="res-code">EXPL</div>
+        <h2 class="result-type-name" id="res-type-name"></h2>
+        <div class="result-rank-sub" id="res-rank-sub"></div>
+
+        <div class="score-ring-wrap">
+          <svg width="148" height="148" viewBox="0 0 148 148">
+            <circle cx="74" cy="74" r="62" fill="none" stroke="rgba(160,140,130,0.16)" stroke-width="10"/>
+            <circle id="score-ring-arc" cx="74" cy="74" r="62" fill="none" stroke="url(#ringGrad)" stroke-width="10"
+                    stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56"
+                    transform="rotate(-90 74 74)" style="transition: stroke-dashoffset 1s cubic-bezier(0.22,1,0.36,1);"/>
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e58c9c"/>
+                <stop offset="100%" stop-color="#998bc2"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-ring-center">
+            <span class="score-label-sm">ヒダゼミ適合度</span>
+            <span class="score-num"><span id="res-score">0</span><small>%</small></span>
+            <span class="over-tag" id="res-over-tag" style="display:none;">運命マッチ</span>
+          </div>
         </div>
 
-        <!-- 診断中 -->
-        <div id="quiz-screen" style="display: none;">
-            <div class="progress-bar-container">
-                <div style="font-size: 0.8rem; margin-bottom: 5px; color: #8a735a;">しつもん <span id="q-num">1</span> / 16</div>
-                <div class="pixel-progress"><div id="progress-fill" class="pixel-fill"></div></div>
-            </div>
-            <div class="message-balloon">
-                <div class="question-text" id="question-text"></div>
-            </div>
-            <div class="btn-group">
-                <button class="btn btn-yes" onclick="answer(true)">はい！</button>
-                <button class="btn btn-no" onclick="answer(false)">いいえ</button>
-            </div>
-        </div>
+        <div class="hash-row" id="res-hashtags"></div>
+      </div>
 
-        <!-- 結果 -->
-        <div id="result-screen" class="result-screen">
-            <span class="jajaan-text">ジャジャーン！</span>
-            <div class="score-box">
-                <div style="font-size: 1rem; color: #888;">キミの適合度は…</div>
-                <div class="score-val"><span id="score-display">0</span>%</div>
-            </div>
-            <h2 id="result-title" style="color: var(--forest-wood);"></h2>
-            <div class="message-balloon" id="result-message"></div>
-            <button class="btn btn-yes" onclick="location.reload()" style="width: auto; padding: 15px 40px;">もういちど　やる！</button>
+      <!-- 4軸バランス -->
+      <div class="section-card">
+        <h3 class="sec-head"><span>4つのフィットバランス</span><span class="en serif-en">4-Axis Balance</span></h3>
+        <div class="radar-wrap">
+          <svg id="radar-svg" width="300" height="220" viewBox="0 0 300 220" style="max-width:100%;height:auto;"></svg>
         </div>
-    </div>
+        <div class="axis-bars" id="axis-bars"></div>
+      </div>
+
+      <!-- パーソナライズ共通点 -->
+      <div class="section-card">
+        <h3 class="sec-head"><span>ヒダゼミと響き合ったポイント</span><span class="en serif-en">Your Match</span></h3>
+        <ul class="match-list" id="res-matches"></ul>
+      </div>
+
+      <!-- 先生からのメッセージ -->
+      <div class="section-card" style="background: linear-gradient(135deg, #fff, #fffaf7);">
+        <h3 class="sec-head"><span>ヒダゼミからのメッセージ</span><span class="en serif-en">Message</span></h3>
+        <p class="teacher-msg" id="res-message"></p>
+      </div>
+
+      <div class="action-grid">
+        <button class="btn-sub primary-soft" onclick="downloadResultCard()">結果カードを画像保存</button>
+        <button class="btn-sub" onclick="copyResultText()">結果をテキストコピー</button>
+      </div>
+      <button class="btn-retry" onclick="resetDiagnosis()">もういちど診断してみる</button>
+
+      <details class="about-semi">
+        <summary>ヒダゼミの4つの特徴をのぞいてみる</summary>
+        <div class="semi-points">
+          <div class="semi-point-item">
+            <strong>1. 視野を広げ、学外や地域のリアルに触れる</strong>
+            地域福祉志望は「ゼミも地域」、他分野の福祉志望は「ゼミは地域」、一般企業志望は「ゼミで社会へ」。学外へ出かけ、散歩や知らない道を歩くような好奇心も大切にしながら地域課題を考えます。
+          </div>
+          <div class="semi-point-item">
+            <strong>2. 丁寧な卒論指導とAIの賢い活用</strong>
+            テーマ設定からインタビュー・アンケート調査、分析、執筆まで一歩ずつ伴走。AIを自分の思考を広げる相棒として使いこなす力も養います。
+          </div>
+          <div class="semi-point-item">
+            <strong>3. 就活・資格まで頼れるフランクな伴走関係</strong>
+            ゼミでの実践を就活の“ガクチカ”につなげ、社協・行政・一般企業など多様な進路を応援。先生ともオン・オフを切り替えてフランクに相談できます。
+          </div>
+          <div class="semi-point-item">
+            <strong>4. 個性を理解し、過程も大切にする信頼関係</strong>
+            一人ひとりの性格やペースを受け止め、結果だけでなく過程もちゃんと見守ります。本音を話せる風通しのよさと、将来のためになることはきちんと伝える誠実な関係です。
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <footer class="serif-en">HIDA SEMINAR — Seminar Matching Check for 2nd Year Students</footer>
 </div>
 
+<div class="toast" id="toast"></div>
+<canvas id="shareCanvas" width="1080" height="1440" style="display:none;"></canvas>
+
 <script>
-    const questions = [
-        "特定の分野だけに固定せず、今自分が強い関心を持っていること以外も知ってみたい？",
-        "1つのことを専門的に掘り下げていくよりも、今は視野を広げたい？",
-        "教室での講義より、実際に地域に出て「雰囲気や空気」を感じることにワクワクする？",
-        "決まった正解を教わるより、自分で「感じる・考える」ことを大切にしたい？",
-        "就活の“ガクチカ”をゼミでつくりたい？",
-        "卒論では、テーマ設定から調査の進め方、分析、執筆まで、丁寧な指導が必要？",
-        "卒論では、インタビューやアンケートなど「自分なりの調査」に挑戦してみたい？",
-        "決められた合宿や飲み会よりも、必要に応じて柔軟に集まるスタイルの方が好き？",
-        "ゼミは普段の仲良しグループで固まるより、せっかくだから色んな人と関係を築きたい？",
-        "先生との関係は、かしこまりすぎず「オン・オフ」を切り替えてフランクに話したい？",
-        "自分の意見を否定される心配をせず、まずは安心して何でも相談できる関係が必要？",
-        "旅行に行きたくて授業を休む時、先生には素直に「旅行に行く」って話す？",
-        "「誠実にコツコツ頑張っている人が報われてほしい」という考え方に共感できる？",
-        "自分の将来のためになるなら、適当に「大丈夫」よりもきちんと「ダメ」って言ってほしい？",
-        "AIは安易に頼るのではなく、自分の成長のために「賢く使いこなす力」を身につけたい？",
-        "卒論、就活、資格、自分が必要とする時にはサポートしてほしい？"
-    ];
+// =========================================================================
+// 1. 全12問データ（4軸×各3問の均等バランス構成）
+// =========================================================================
+const AXES = {
+  field:  { name: '視野・フィールド', short: 'フィールド', color: '#7aa390', max: 6 },
+  growth: { name: '探究・卒論スキル', short: '探究スキル', color: '#d97e8e', max: 6 },
+  comm:   { name: 'キャリア・伴走',   short: 'キャリア',   color: '#998bc2', max: 6 },
+  mind:   { name: '誠実・マインド',   short: 'マインド',   color: '#cfa06e', max: 6 }
+};
 
-    let currentIdx = 0;
-    let yesCount = 0;
+const QUESTIONS = [
+  {
+    axis: 'field',
+    text: '1つの分野に固定せず、今強い関心があること以外も含めて視野を広げたり、色々な経験をしてみたい？',
+    matchLabel: '分野にとらわれず視野を広げ、色々な経験に挑みたいスタンス'
+  },
+  {
+    axis: 'field',
+    text: '教室での講義だけでなく、学外に出かけてみたい？',
+    matchLabel: '企業見学やフィールドへ足を運ぶアクティブな学びへの関心'
+  },
+  {
+    axis: 'field',
+    text: '決まった正解を教わるより、いま実際に地域で課題になっていることについて、自分で感じ・考えてみたい？',
+    matchLabel: 'いま地域で起きているリアルな課題に向き合う探究スタイル'
+  },
+  {
+    axis: 'growth',
+    text: '卒論では、テーマ設定から調査の進め方、分析、執筆まで、丁寧な指導を受けたい？',
+    matchLabel: 'テーマ決めから執筆まで一歩ずつ伴走する丁寧な卒論指導'
+  },
+  {
+    axis: 'growth',
+    text: '卒論では、インタビューやアンケートなど「自分なりの調査」に挑戦してみたい？',
+    matchLabel: 'インタビューやアンケートなどオリジナル調査への挑戦意欲'
+  },
+  {
+    axis: 'growth',
+    text: 'AIは安易に頼るのではなく、自分の成長のために「賢く使いこなす力」を身につけたい？',
+    matchLabel: 'AIを自分の思考を広げる相棒として使いこなす実践力'
+  },
+  {
+    axis: 'comm',
+    text: '就活の“ガクチカ”をゼミでの経験からつくりたい？',
+    matchLabel: 'ゼミでの実践をそのまま就活の“ガクチカ”に活かせる環境'
+  },
+  {
+    axis: 'comm',
+    text: '卒論、就活、資格など、自分が必要とする時にはしっかりサポートしてほしい？',
+    matchLabel: '卒論・就活・資格を必要な時に頼れる伴走サポート'
+  },
+  {
+    axis: 'comm',
+    text: '先生との関係は、かしこまりすぎず「オン・オフ」を切り替えてフランクに話したい？',
+    matchLabel: '学ぶ時は真剣に、話す時はフランクに切り替えられる距離感'
+  },
+  {
+    axis: 'mind',
+    hint: 'こっそり本音チェック',
+    text: '旅行に行きたくてゼミを休む時、先生には素直に「旅行に行く」って話す？',
+    matchLabel: '取り繕わず素直に本音を伝えられる風通しのよい関係'
+  },
+  {
+    axis: 'mind',
+    text: '自分の性格やペースを理解して、結果だけでなく過程もちゃんと見てもらえる環境がいい？',
+    matchLabel: '性格やペースを理解し、結果だけでなく過程も見てもらえる安心感'
+  },
+  {
+    axis: 'mind',
+    text: '自分の将来のためになるなら、適当に「大丈夫」よりもきちんと「ダメ」って言ってほしい？',
+    matchLabel: '愛あるフィードバックを受け止めて成長できる素直さ'
+  }
+];
 
-    function startQuiz() {
-        document.getElementById('start-screen').style.display = 'none';
-        document.getElementById('quiz-screen').style.display = 'block';
-        showQuestion();
+const TYPE_PROFILES = {
+  field: {
+    code: 'EXPL',
+    name: '学外へひろがる 視野＆地域探究タイプ',
+    tags: ['#学外へ出かけたい', '#色々な経験がしたい', '#地域課題に向き合う']
+  },
+  growth: {
+    code: 'GROW',
+    name: '自分らしく磨く 探究スキルタイプ',
+    tags: ['#丁寧な卒論指導', '#自分なりの調査', '#AIを賢く活用']
+  },
+  comm: {
+    code: 'STEP',
+    name: '未来をえがく キャリア伴走タイプ',
+    tags: ['#ゼミでガクチカ', '#オンオフ切替派', '#就活も資格も相談◎']
+  },
+  mind: {
+    code: 'TRUE',
+    name: 'ありのまま誠実 じっくり信頼タイプ',
+    tags: ['#素直がイチバン', '#自分ペースで成長', '#愛あるフィードバック']
+  }
+};
+
+let currentIdx = 0;
+let answers = [];
+let lastResult = null;
+
+// =========================================================================
+// 2. 画面遷移と質問進行
+// =========================================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startDiagnosis() {
+  currentIdx = 0;
+  answers = [];
+  showScreen('screen-quiz');
+  renderQuestion(false);
+}
+
+function renderQuestion(animate = true) {
+  const q = QUESTIONS[currentIdx];
+  const card = document.getElementById('q-card');
+  const apply = () => {
+    document.getElementById('q-num').textContent = String(currentIdx + 1).padStart(2, '0');
+    document.getElementById('q-remain').textContent = `あと${QUESTIONS.length - currentIdx}問`;
+    document.getElementById('progress-fill').style.width = `${(currentIdx / QUESTIONS.length) * 100}%`;
+
+    const badge = document.getElementById('q-cat');
+    badge.textContent = AXES[q.axis].name;
+    badge.className = `cat-badge cat-${q.axis}`;
+
+    const hintEl = document.getElementById('q-hint');
+    if (q.hint) {
+      hintEl.textContent = q.hint;
+      hintEl.style.display = 'inline-block';
+    } else {
+      hintEl.style.display = 'none';
     }
 
-    function showQuestion() {
-        document.getElementById('question-text').innerText = questions[currentIdx];
-        document.getElementById('q-num').innerText = (currentIdx + 1);
-        document.getElementById('progress-fill').style.width = `${(currentIdx / questions.length) * 100}%`;
-    }
+    document.getElementById('q-text').textContent = q.text;
+    document.getElementById('btn-back').disabled = (currentIdx === 0);
+  };
 
-    function answer(isYes) {
-        if (isYes) yesCount++;
-        currentIdx++;
+  if (animate) {
+    card.classList.add('switching');
+    setTimeout(() => {
+      apply();
+      card.classList.remove('switching');
+    }, 150);
+  } else {
+    apply();
+  }
+}
 
-        if (currentIdx < questions.length) {
-            showQuestion();
-        } else {
-            showResult();
-        }
-    }
+function selectAnswer(pts) {
+  answers[currentIdx] = pts;
+  currentIdx++;
+  if (currentIdx < QUESTIONS.length) {
+    renderQuestion(true);
+  } else {
+    document.getElementById('progress-fill').style.width = '100%';
+    showScreen('screen-loading');
+    setTimeout(computeAndShowResult, 780);
+  }
+}
 
-    function showResult() {
-        document.getElementById('quiz-screen').style.display = 'none';
-        document.getElementById('result-screen').style.display = 'block';
+function goBack() {
+  if (currentIdx <= 0) return;
+  currentIdx--;
+  renderQuestion(true);
+}
 
-        let score = 40 + (yesCount * 10);
-        document.getElementById('score-display').innerText = score;
+function resetDiagnosis() {
+  showScreen('screen-start');
+}
 
-        let title = "";
-        let msg = "";
+// =========================================================================
+// 3. 診断計算・SVGレーダーチャート・結果描画
+// =========================================================================
+function computeAndShowResult() {
+  const totalPts = answers.reduce((a, b) => a + b, 0);
+  const maxPts = QUESTIONS.length * 2; // 24
+  const scorePct = Math.round(35 + (totalPts / maxPts) * 65);
+  const isDestiny = totalPts >= maxPts - 2;
 
-        if (score >= 180) {
-            title = "👑 伝説の　ヒダゼミ生！ 👑";
-            msg = "おめでとう！　キミと　ヒダゼミの相性は　バツグンすぎて　もはや　運命！　先生も　キミが　島（ゼミ）に　来てくれるのを　首をながくして　待っているはずだよ。　いっしょに　最高な　卒論を　作っちゃおう！";
-        } else if (score >= 140) {
-            title = "💖 頼りになる　おとなりの住人 💖";
-            msg = "相性は　とっても　いい感じ！　フィールドワークや　丁寧な　卒論指導を　楽しむ　じゅんびは　できているみたいだね。　新しい　出会いが　キミを　待っているよ。";
-        } else if (score >= 100) {
-            title = "🍀 これから　仲良くなる　お友達 🍀";
-            msg = "相性は　なかなか　いいみたい！　まずは　気楽に　お話しに　来てみない？　キミのペースに　あわせて　「ちょうどいい　おせっかい」を　焼いちゃうよ。";
-        } else {
-            title = "🍃 期待の　ルーキー！ 🍃";
-            msg = "この診断を　受けてくれた　キミは　もう　立派な　ヒダゼミ候補！　「これから　視野を　広げたい」　そんなキミを　全力で　応援するよ。　まずは　お話し　してみよう！";
-        }
+  // 4軸ごとの達成率
+  const axisRaw = { field: 0, growth: 0, comm: 0, mind: 0 };
+  QUESTIONS.forEach((q, idx) => { axisRaw[q.axis] += (answers[idx] || 0); });
+  const axisPct = {};
+  Object.keys(AXES).forEach(k => {
+    axisPct[k] = Math.round((axisRaw[k] / AXES[k].max) * 100);
+  });
 
-        document.getElementById('result-title').innerText = title;
-        document.getElementById('result-message').innerText = msg;
-        
-        createConfetti();
-    }
+  // 最も高い強み軸を決定
+  const topAxis = Object.keys(axisPct).sort((a, b) => axisPct[b] - axisPct[a])[0];
+  const profile = TYPE_PROFILES[topAxis];
 
-    function createConfetti() {
-        for (let i = 0; i < 100; i++) {
-            const confetti = document.createElement('div');
-            confetti.className = 'confetti';
-            confetti.style.left = Math.random() * 100 + 'vw';
-            confetti.style.backgroundColor = ['#ff8a65', '#8dc14b', '#ffd54f', '#4fc3f7', '#ba68c8'][Math.floor(Math.random() * 5)];
-            confetti.style.top = '-10px';
-            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
-            document.body.appendChild(confetti);
+  // ランク別タイトルとメッセージ（元の優しさ・温かみを継承）
+  let rankSub = '';
+  let message = '';
+  if (scorePct >= 90) {
+    rankSub = 'ランク S ｜ ヒダゼミと運命レベルのベストマッチ';
+    message = 'おめでとうございます！あなたとヒダゼミの相性は抜群で、まさにぴったりの組み合わせです。視野を広げるフィールド体験も、一歩ずつ伴走する卒論づくりも、あなたらしく楽しみながら力に変えていけるはず。ぜひ一度、気軽にゼミのお話をしに来てくださいね。';
+  } else if (scorePct >= 75) {
+    rankSub = 'ランク A ｜ のびのび力を発揮できる好相性';
+    message = 'ヒダゼミとの相性はとても良好です！自分のペースを大切にしながら、新しいつながりや丁寧な卒論・就活サポートをしっかり活かせる準備ができているようです。少しでも気になることがあれば、オープンな雰囲気のなかで気楽に相談してみてください。';
+  } else if (scorePct >= 58) {
+    rankSub = 'ランク B ｜ これから魅力が見つかる伸びしろタイプ';
+    message = 'ヒダゼミと響き合うポイントがしっかりあります。今はまだ「ゼミってどんな感じだろう？」と模索中かもしれませんが、あなたのペースに合わせて「ちょうどいいおせっかい」を焼きながら伴走します。まずは気軽にお話しにきてみませんか？';
+  } else {
+    rankSub = 'ランク C ｜ 新しい風を運ぶ期待のルーキー';
+    message = 'この診断を受けてくれたあなたも、もちろん立派なヒダゼミ候補です！自分とは少し違うスタイルに飛び込んでみることで、大学生活の後半がぐっと広がることもあります。「これから視野を広げてみたい」という気持ちを全力で応援するので、まずはお話ししてみましょう。';
+  }
 
-            const animation = confetti.animate([
-                { top: '-10px', opacity: 1 },
-                { top: '100vh', opacity: 0 }
-            ], {
-                duration: Math.random() * 3000 + 2000,
-                easing: 'cubic-bezier(0, .9, .57, 1)'
-            });
+  // 「まさにそう！」(2点) の項目から、最も強い軸を優先しつつ最大3つをバランスよくピックアップ
+  const strongMatches = [];
+  QUESTIONS.forEach((q, i) => { if (answers[i] === 2 && q.axis === topAxis) strongMatches.push(q.matchLabel); });
+  QUESTIONS.forEach((q, i) => { if (answers[i] === 2 && q.axis !== topAxis && strongMatches.length < 3) strongMatches.push(q.matchLabel); });
+  if (strongMatches.length < 3) {
+    QUESTIONS.forEach((q, i) => { if (answers[i] === 1 && strongMatches.length < 3 && !strongMatches.includes(q.matchLabel)) strongMatches.push(q.matchLabel); });
+  }
+  const pickedMatches = strongMatches.length
+    ? strongMatches.slice(0, 3)
+    : ['まずは自分のペースでゼミの雰囲気を知るところからスタートできます'];
 
-            animation.onfinish = () => confetti.remove();
-        }
-    }
+  lastResult = { scorePct, isDestiny, axisPct, topAxis, profile, rankSub, message, pickedMatches };
+
+  // DOM反映
+  document.getElementById('res-code').textContent = profile.code;
+  document.getElementById('res-type-name').textContent = profile.name;
+  document.getElementById('res-rank-sub').textContent = rankSub;
+  document.getElementById('res-over-tag').style.display = isDestiny ? 'inline-block' : 'none';
+  document.getElementById('res-hashtags').innerHTML = profile.tags.map(t => `<span class="hash-tag">${t}</span>`).join('');
+  document.getElementById('res-matches').innerHTML = pickedMatches.map(m => `<li>${m}</li>`).join('');
+  document.getElementById('res-message').textContent = message;
+
+  // バー描画
+  document.getElementById('axis-bars').innerHTML = Object.keys(AXES).map(k => `
+    <div class="axis-mini">
+      <div class="axis-mini-top"><span>${AXES[k].name}</span><strong>${axisPct[k]}%</strong></div>
+      <div class="axis-mini-bar"><div class="axis-mini-fill" style="width:${axisPct[k]}%;background:${AXES[k].color};"></div></div>
+    </div>`).join('');
+
+  drawRadar(axisPct);
+  showScreen('screen-result');
+
+  // スコアカウントアップ＆リングアニメ
+  const circ = 389.56;
+  const arc = document.getElementById('score-ring-arc');
+  arc.style.strokeDashoffset = circ;
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      arc.style.strokeDashoffset = circ * (1 - scorePct / 100);
+    }, 60);
+  });
+  animateNumber('res-score', 0, scorePct, 850);
+  launchPetals();
+}
+
+function animateNumber(id, start, end, dur) {
+  const el = document.getElementById(id);
+  const t0 = performance.now();
+  function step(now) {
+    const p = Math.min((now - t0) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(start + (end - start) * eased);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function drawRadar(axisPct) {
+  const svg = document.getElementById('radar-svg');
+  const cx = 150, cy = 110, R = 72;
+  // 4方向：上(field), 右(growth), 下(comm), 左(mind)
+  const dirs = [
+    { key:'field',  dx:0,  dy:-1, lx:cx,      ly:cy-R-14, anchor:'middle' },
+    { key:'growth', dx:1,  dy:0,  lx:cx+R+10, ly:cy+4,    anchor:'start'  },
+    { key:'comm',   dx:0,  dy:1,  lx:cx,      ly:cy+R+20, anchor:'middle' },
+    { key:'mind',   dx:-1, dy:0,  lx:cx-R-10, ly:cy+4,    anchor:'end'    }
+  ];
+
+  let out = '';
+  // 同心ひし形グリッド
+  [0.33, 0.66, 1].forEach(r => {
+    const pts = dirs.map(d => `${cx + d.dx*R*r},${cy + d.dy*R*r}`).join(' ');
+    out += `<polygon points="${pts}" fill="none" stroke="rgba(130,110,100,0.18)" stroke-width="1"/>`;
+  });
+  // 軸線
+  dirs.forEach(d => {
+    out += `<line x1="${cx}" y1="${cy}" x2="${cx + d.dx*R}" y2="${cy + d.dy*R}" stroke="rgba(130,110,100,0.2)" stroke-width="1"/>`;
+  });
+
+  // データ多角形（最小値18%で形が潰れないように表示）
+  const dataPts = dirs.map(d => {
+    const ratio = Math.max(0.18, axisPct[d.key] / 100);
+    return `${cx + d.dx*R*ratio},${cy + d.dy*R*ratio}`;
+  }).join(' ');
+  out += `<polygon points="${dataPts}" fill="rgba(217,126,142,0.26)" stroke="#d97e8e" stroke-width="2.4" stroke-linejoin="round"/>`;
+
+  // 頂点ドットとラベル
+  dirs.forEach(d => {
+    const ratio = Math.max(0.18, axisPct[d.key] / 100);
+    const px = cx + d.dx*R*ratio, py = cy + d.dy*R*ratio;
+    out += `<circle cx="${px}" cy="${py}" r="4.5" fill="${AXES[d.key].color}" stroke="#fff" stroke-width="1.8"/>`;
+    out += `<text x="${d.lx}" y="${d.ly}" text-anchor="${d.anchor}" fill="#5c4d47" font-size="11.5" font-weight="700">${AXES[d.key].short}</text>`;
+  });
+
+  svg.innerHTML = out;
+}
+
+function launchPetals() {
+  const colors = ['#f2b8c4', '#b8dccb', '#d0c4ea', '#f3d5a8', '#e895a5'];
+  for (let i = 0; i < 36; i++) {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    const size = 8 + Math.random() * 7;
+    el.style.width = size + 'px';
+    el.style.height = (size * 0.72) + 'px';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[i % colors.length];
+    document.body.appendChild(el);
+    const drift = (Math.random() - 0.5) * 140;
+    const anim = el.animate([
+      { transform: `translate(0, 0) rotate(0deg)`, opacity: 0.9 },
+      { transform: `translate(${drift}px, 102vh) rotate(${320 + Math.random()*260}deg)`, opacity: 0 }
+    ], { duration: 2400 + Math.random() * 1800, easing: 'cubic-bezier(0.25, 0.8, 0.4, 1)' });
+    anim.onfinish = () => el.remove();
+  }
+}
+
+// =========================================================================
+// 4. 結果カードPNG生成（スマホ保存・友達シェア用）＆テキストコピー
+// =========================================================================
+function downloadResultCard() {
+  if (!lastResult) return;
+  const r = lastResult;
+  const cv = document.getElementById('shareCanvas');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+
+  // 背景グラデーション
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#fdf5f6');
+  bg.addColorStop(0.5, '#f5faf7');
+  bg.addColorStop(1, '#f5f2fb');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 白カード枠
+  roundRect(ctx, 72, 72, W - 144, H - 144, 52, '#ffffff', 'rgba(217,126,142,0.35)', 4);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#8b7b74';
+  ctx.font = '600 28px Georgia, serif';
+  ctx.fillText('HIDA SEMINAR MATCHING CHECK', W/2, 165);
+
+  // タイプコードバッジ
+  roundRect(ctx, W/2 - 110, 198, 220, 56, 28, '#3d322e');
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 30px Georgia, serif';
+  ctx.fillText(r.profile.code, W/2, 236);
+
+  // タイプ名
+  ctx.fillStyle = '#3d322e';
+  ctx.font = '700 44px "Zen Maru Gothic", "Yu Gothic UI", sans-serif';
+  ctx.fillText(r.profile.name, W/2, 325);
+
+  ctx.fillStyle = '#c46476';
+  ctx.font = '700 26px "Zen Maru Gothic", "Yu Gothic UI", sans-serif';
+  ctx.fillText(r.rankSub, W/2, 378);
+
+  // 適合度円
+  const cy = 545, rad = 118;
+  ctx.beginPath(); ctx.arc(W/2, cy, rad, 0, Math.PI*2);
+  ctx.strokeStyle = '#efe8e4'; ctx.lineWidth = 22; ctx.stroke();
+  ctx.beginPath(); ctx.arc(W/2, cy, rad, -Math.PI/2, -Math.PI/2 + Math.PI*2*(r.scorePct/100));
+  ctx.strokeStyle = '#d97e8e'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.stroke();
+
+  ctx.fillStyle = '#7d6f68';
+  ctx.font = '500 24px "Zen Maru Gothic", "Yu Gothic UI", sans-serif';
+  ctx.fillText('ヒダゼミ適合度', W/2, cy - 28);
+  ctx.fillStyle = '#c46476';
+  ctx.font = '700 84px "Zen Maru Gothic", "Yu Gothic UI", sans-serif';
+  ctx.fillText(`${r.scorePct}%`, W/2, cy + 52);
+
+  // ハッシュタグ
+  ctx.fillStyle = '#6d5e57';
+  ctx.font = '600 28px "Zen Maru Gothic", "Yu Gothic UI", sans-serif';
+  ctx.fillText(r.profile.tags.join('   '), W/2, 725);
+
+  // 4軸バー
+  const keys = Object.keys(AXES);
+  keys.forEach((k, i) => {
+    const y = 805 + i * 74;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#4a3d38';
+    ctx.font = '700 26px "Zen Maru Gothic", "Yu Gothic UI", sans-serif';
+    ctx.fillText(AXES[k].name, 150, y);
+    ctx.textAlign = 'right';
+    ctx.fillText(`${r.axisPct[k]}%`, W - 150, y);
+    roundRect(ctx, 150, y + 14, W - 300, 18, 9, '#f0ebe7');
+    roundRect(ctx, 150, y + 14, Math.max(24, (W - 300) * (r.axisPct[k] / 100)), 18, 9, AXES[k].color);
+  });
+
+  // ひとこと枠
+  roundRect(ctx, 130, 1125, W - 260, 175, 26, '#faf6f3', '#eadfd8', 2);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#c46476';
+  ctx.font = '700 24px "Zen Maru Gothic", "Yu Gothic UI", sans-serif';
+  ctx.fillText('ヒダゼミとの推しポイント', 165, 1172);
+  ctx.fillStyle = '#3d322e';
+  ctx.font = '500 24px "Zen Maru Gothic", "Yu Gothic UI", sans-serif';
+  r.pickedMatches.slice(0, 2).forEach((m, idx) => {
+    const text = '・' + (m.length > 28 ? m.slice(0, 28) + '…' : m);
+    ctx.fillText(text, 165, 1220 + idx * 42);
+  });
+
+  const a = document.createElement('a');
+  a.download = `ヒダゼミ相性診断_${r.profile.code}_${r.scorePct}pct.png`;
+  a.href = cv.toDataURL('image/png');
+  a.click();
+  showToast('結果カードの画像を保存しました');
+}
+
+function roundRect(ctx, x, y, w, h, r, fill, stroke, lw = 2) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+
+function copyResultText() {
+  if (!lastResult) return;
+  const r = lastResult;
+  const txt = `【ヒダゼミ相性診断の結果】\nタイプ：${r.profile.name}（${r.profile.code}）\nヒダゼミ適合度：${r.scorePct}%\n${r.profile.tags.join(' ')}\n\n${Object.keys(AXES).map(k => `${AXES[k].name} ${r.axisPct[k]}%`).join(' / ')}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('診断結果をコピーしました')).catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); ta.remove();
+  showToast('診断結果をコピーしました');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2300);
+}
 </script>
-
 </body>
 </html>
